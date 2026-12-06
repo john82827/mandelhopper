@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- .gha outputs must not enter the host's TPA list (CoreCLR refuses them): referenced without copy, loaded from the plug-in build folder at run time -->
+    <ProjectReference Include="../../src/Mandelhopper.Grasshopper/Mandelhopper.Grasshopper.csproj" Private="false" />
+    <ProjectReference Include="../../src/Mandelhopper.Orbit.Grasshopper/Mandelhopper.Orbit.Grasshopper.csproj" Private="false" />
+    <ProjectReference Include="../../src/Mandelhopper.Core/Mandelhopper.Core.csproj" />
+    <ProjectReference Include="../../src/Mandelhopper.Backends.OpenCl/Mandelhopper.Backends.OpenCl.csproj" />
+    <Reference Include="Grasshopper"><HintPath>C:/Program Files/Rhino 8/Plug-ins/Grasshopper/Grasshopper.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="GH_IO"><HintPath>C:/Program Files/Rhino 8/Plug-ins/Grasshopper/GH_IO.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="RhinoCommon"><HintPath>C:/Program Files/Rhino 8/System/netcore/RhinoCommon.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

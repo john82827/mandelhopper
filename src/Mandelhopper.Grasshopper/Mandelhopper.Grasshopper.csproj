@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><EmbeddedResource Include="../../tools/Icons/plugin/mandelhopper-icon-24.png" LogicalName="Mandelhopper.PluginIcon24.png" /><EmbeddedResource Include="Resources/Mandelbulber234ParameterGroups.json" LogicalName="Mandelhopper.Mandelbulber234ParameterGroups.json" /></ItemGroup>
+  <PropertyGroup>
+    <AssemblyName>Mandelhopper.Grasshopper</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net8.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><Nullable>annotations</Nullable><TargetExt>.gha</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    
+    <ProjectReference Include="../Mandelhopper.Core/Mandelhopper.Core.csproj" />
+    
+    
+    <ProjectReference Include="../Mandelhopper.Backends.OpenCl/Mandelhopper.Backends.OpenCl.csproj" />
+    
+  </ItemGroup>
+<ItemGroup><Reference Include="Grasshopper"><HintPath>C:/Program Files/Rhino 8/Plug-ins/Grasshopper/Grasshopper.dll</HintPath><Private>false</Private></Reference></ItemGroup><ItemGroup><Reference Include="GH_IO"><HintPath>C:/Program Files/Rhino 8/Plug-ins/Grasshopper/GH_IO.dll</HintPath><Private>false</Private></Reference></ItemGroup><ItemGroup><Reference Include="RhinoCommon"><HintPath>C:/Program Files/Rhino 8/System/RhinoCommon.dll</HintPath><Private>false</Private></Reference></ItemGroup><ItemGroup><ProjectReference Include="../Mandelhopper.Orbit.Grasshopper/Mandelhopper.Orbit.Grasshopper.csproj"/></ItemGroup></Project>

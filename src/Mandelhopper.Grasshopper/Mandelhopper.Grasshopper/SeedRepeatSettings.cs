@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+using System;using Grasshopper.Kernel;using Mandelhopper.Core;using Rhino.Geometry;
+namespace Mandelhopper.Grasshopper;
+public sealed class SeedRepeatSettings:MandelhopperComponent {
+ protected override System.Drawing.Bitmap Icon => global::Mandelhopper.Orbit.Grasshopper.MandelhopperIcons.For(this)!;
+
+ public SeedRepeatSettings():base("Seed Repeat","Seed Repeat","Official repeat of the initial local XYZ point before z and C initialization; once per orbit, not an every-iteration Repeat Transform. Apply after complete orbit/nine-slot assembly.","Mandelhopper",global::Mandelhopper.Orbit.Grasshopper.RibbonCategories.Field){}
+ public override Guid ComponentGuid=>new("f3407a01-871d-4f5c-a177-4e2ba3400001");public override GH_Exposure Exposure=>GH_Exposure.quinary;
+ protected override void RegisterInputParams(GH_InputParamManager p){p.AddParameter(new FieldParameter(),"Field","F","Complete editable Orbit Field. Existing placement defines each source's local frame.",GH_ParamAccess.item);p.AddBooleanParameter("Enabled","E","False passes the existing Field unchanged.",GH_ParamAccess.item,false);p.AddVectorParameter("Periods","P","XYZ periods, default3,3,3. Zero/negative axes are unchanged, as official vectorMod. World clipping limits stay outside the pattern.",GH_ParamAccess.item,new Vector3d(3,3,3));}
+ protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddParameter(new FieldParameter(),"Field","F","For Preview/Capture or Fract Build. Not an iteration-slot input.",GH_ParamAccess.item);p.AddTextParameter("Info","I","Mapping scope and supported consumers.",GH_ParamAccess.item);}
+ protected override void SolveInstance(IGH_DataAccess da){var f=new FieldGoo();bool enabled=false;var periods=new Vector3d(3,3,3);if(!da.GetData(0,ref f)||!da.GetData(1,ref enabled)||!da.GetData(2,ref periods))return;try{da.SetData(0,new FieldGoo(enabled?OfficialFieldPatches.Wrap(f.Value,FieldSeedRepeat.Apply(f.Value,new(periods.X,periods.Y,periods.Z)),OfficialParameterOwnership.SeedRepeat,p=>OfficialFieldPatches.SeedRepeat(p,new(periods.X,periods.Y,periods.Z,0))):f.Value));da.SetData(1,enabled?"Repeat local seed before z/C initialization; iterations unchanged. Nebula uses seed coordinates. Complete-field repeats between transforms use Field Repeat.":"Pass through; source repeat retained.");Message=enabled?"Periodic seed":"Pass through";}catch(Exception ex){AddRuntimeMessage(GH_RuntimeMessageLevel.Error,ex.Message);}}
+}

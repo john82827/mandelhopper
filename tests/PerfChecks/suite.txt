@@ -1,0 +1,14 @@
+# label<TAB>example path relative to the pinned Mandelbulber examples folder
+# (mandelhopper/vendor/mandelbulber2/mandelbulber2/deploy/share/mandelbulber2/examples).
+# One representative per structure class, chosen 2026-11-22 from the 742 converter-ready
+# examples (shortest file with the fewest other features in that class).
+plain-single	amoxmodkali_001.fract
+plain-multi	Robert Pancoast collection - license Creative Commons (CC-BY 4.0)/menger-SphericalFold4Dtransform.fract
+boolean	Graeme McLaren  collection - license Creative Commons  (CC-BY 4.0)/DIFS Box DiagV1 complex primitive.fract
+limit	kaliset001.fract
+vol-traplight	orbittrap002.fract
+vol-basicfog	menger-mod1_001.fract
+vol-iterfog	mandelbulb001.fract
+vol-visible	box_fold_bulb_pow2_001.fract
+optics	msltoesym2_mod_001.fract
+gi	hex grid 001.fract	330x181

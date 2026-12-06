@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+namespace Mandelhopper.Orbit;
+public sealed record OctopusMapStep(Vec4? Scale=null,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record SignedSeedAddStep(Vec4? Multiplier=null,int AbsoluteMask=7,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record OrbitRatioDerivativeStep(double Scale=1,double Offset=1,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record PairMagnitudeStep(int Mode=2,Vec4? Offset=null,Vec4? Scale=null,Vec4? Powers=null,Vec4? Roots=null,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeV2StopStep(double K=1,double BufferRadius=0.6,double HeightScale=1,bool InsideTest=true,bool Sqrt3Stretch=false,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeV2InverseStep(double K=1,double Numerator=1,bool Sqrt3Stretch=false,double RotationDivisor=6,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeHexScaleStep(double Scale=1,double HeightScale=1,double LatticeScale=2,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeV2DistanceStep(double K=1,double DEScale=1,bool Minimum=true,Vec4? ColorWeights=null,double DistanceColorWeight=0,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeGeometryStep(int Children=8,double Order=3,double MinimumScale=1,double Bend=0.8,bool StartRecurse=true,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeRecurseStep(bool RecomputeBend=false,int Start=0,int Stop=250,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record SectorModuloStep(int Children=8,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record ChildSphereInverseStep(int Children=8,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeRecursionSelectStep(double PlaneScale=1,double RadiusOffset=0,int Start=0,int Stop=250,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeBendUpdateStep(double Scale=1,double Offset=0,int Start=0,int Stop=250,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeOrbitColorStep(Vec4? Weights=null,double RadiusWeight=0,int Start=0,int Stop=250,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeV4FinishStep(double DEOffset=0,double SurfaceOffset=0,bool ReplaceColor=false,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeCustomDistanceStep(double Offset=0,bool BoxDistance=false,Vec4? BoxCenter=null,bool AbsoluteBox=true,bool DivideDE=true,bool Minimum=true,bool ReplaceColor=false,StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}
+public sealed record TreeMinimumTrapStep(StepGate? Gate=null) : OrbitStep(Gate){public override string SourceKey=>"official sphere/Benesi/Octopus atomic operation";}

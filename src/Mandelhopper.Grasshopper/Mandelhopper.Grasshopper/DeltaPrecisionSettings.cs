@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+using System;using Grasshopper.Kernel;using Mandelhopper.Core;
+namespace Mandelhopper.Grasshopper;
+public sealed class DeltaPrecisionSettings:MandelhopperComponent {
+ protected override System.Drawing.Bitmap Icon => global::Mandelhopper.Orbit.Grasshopper.MandelhopperIcons.For(this)!;
+
+ public DeltaPrecisionSettings():base("Delta Precision","Delta Precision","Final-field Delta numerical derivative interval. Does not select/force Delta DE or change iteration counts. Apply after nine-slot/scene assembly; Fract Build needs explicit Advanced Quality for nondefault intervals.","Mandelhopper",global::Mandelhopper.Orbit.Grasshopper.RibbonCategories.Field){}
+ public override Guid ComponentGuid=>new("f3377a01-871d-4f5c-a177-4e2ba3370001");public override GH_Exposure Exposure=>GH_Exposure.quinary;
+ protected override void RegisterInputParams(GH_InputParamManager p){p.AddParameter(new FieldParameter(),"Field","F","Complete editable Orbit Field, including native UserObjects, Fract Scene or nine-slot output.",GH_ParamAccess.item);p.AddBooleanParameter("Enabled","E","False passes existing settings unchanged.",GH_ParamAccess.item,false);p.AddNumberParameter("Relative Step","R","Official advanced deltade_relative_delta: default0.01, range1e-15..1e6. The unconfigured native/GPU non-advanced interval is0.1. Actual epsilon=max(radius*1e-6,detail*R).",GH_ParamAccess.item,.01);}
+ protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddParameter(new FieldParameter(),"Field","F","Adjusted final Field. Connect to Preview/Capture; do not feed final precision back as an iteration slot.",GH_ParamAccess.item);p.AddTextParameter("Info","I","Effective interval and scope. Analytic estimators stay analytic.",GH_ParamAccess.item);}
+ protected override void SolveInstance(IGH_DataAccess da){var f=new FieldGoo();bool enabled=false;double r=.01;if(!da.GetData(0,ref f)||!da.GetData(1,ref enabled)||!da.GetData(2,ref r))return;try{var result=enabled?OfficialFieldPatches.Wrap(f.Value,FieldDeltaPrecision.Apply(f.Value,r),OfficialParameterOwnership.DeltaPrecision,p=>OfficialFieldPatches.DeltaPrecision(p,r)):f.Value;da.SetData(0,new FieldGoo(result));da.SetData(1,enabled?$"Delta interval R={r:G9}; DE selection/iterations unchanged. Analytic DE does not use this interval.":"Pass through; existing interval retained.");Message=enabled?"Delta interval":"Pass through";}catch(Exception ex){AddRuntimeMessage(GH_RuntimeMessageLevel.Error,ex.Message);}}
+}

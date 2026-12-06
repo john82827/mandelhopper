@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- 把組件與 PDB 內的本機原始碼路徑換成固定的 /mandelhopper/src/，發行檔不含建置電腦的資料夾結構。 -->
+<Project>
+  <PropertyGroup>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=/mandelhopper/src/</PathMap>
+  </PropertyGroup>
+</Project>

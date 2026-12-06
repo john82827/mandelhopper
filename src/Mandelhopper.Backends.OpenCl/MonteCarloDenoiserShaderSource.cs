@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Port of pinned Mandelbulber2.34 src/denoiser.cpp by Krzysztof Marczak.
+// Preserve the source's integer maxMedianSize, third-pass dark blur and depth scratch.
+namespace Mandelhopper.Backends.OpenCl;
+internal static class MonteCarloDenoiserShaderSource{
+ internal const string Kernels="""
+float mh_mc_filter_radius(float noise,int strength){float minimum=strength==0?.4f:strength==1?.6f:strength==2?.7f:1.0f,maximum=strength==0?5.0f:strength==1?10.0f:strength==2?15.0f:30.0f,multiplier=strength==0?2500.0f:strength==1?5000.0f:strength==2?15000.0f:30000.0f;return fmin(sqrt(noise*multiplier)+minimum,maximum);}
+float mh_mc_filter_normal(float3 a,float3 b,int strength){return clamp(1.0f-length(a-b)*(strength<2?10.0f:3.0f),0.0f,1.0f);}
+__kernel void mh_mc_denoise_lens(__global const float*input,__constant float*p,__global float*o){int i=get_global_id(0),width=(int)p[0],height=(int)p[1],strength=(int)p[2],preserve=(int)p[3],loop=(int)p[4],x=i%width,y=i/width,k=i*12;for(int c=0;c<12;c++)o[k+c]=input[k+c];if(input[k+8]!=0.0f)return;float radius=mh_mc_filter_radius(input[k+7],strength),z=preserve?input[k+3]:0.0f;float3 normal=vload3(0,input+k+4);float zFactor=strength<2?100.0f:strength==2?10.0f:7.0f;int maxMedian=strength==0?1:strength==1?2:strength==2?4:6;
+ if(loop==3){float sum=input[k]+input[k+1]+input[k+2];radius+=clamp(.1f/(sum*sum+.0000001f),0.0f,10.0f);}int delta=(int)(radius+1.0f);float3 average=(float3)(0);float inverseZ=0,total=0;
+ for(int dy=-delta;dy<=delta;dy++)for(int dx=-delta;dx<=delta;dx++){int xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=width||yy>=height)continue;int j=(xx+yy*width)*12;if(input[j+8]!=0.0f)continue;float weight=clamp(radius-sqrt((float)(dx*dx+dy*dy)),0.0f,1.0f);if(weight<.001f)continue;float noiseWeight=clamp(mh_mc_filter_radius(input[j+7],strength)/radius,0.0f,1.0f);if(preserve&&z>=1e-10f){noiseWeight*=mh_mc_filter_normal(normal,vload3(0,input+j+4),strength);float dz=fabs((z-input[j+3])/z);if(dz>0.0f)noiseWeight*=clamp(1.0f/(dz*zFactor),0.0f,1.0f);}if(radius<=maxMedian)noiseWeight*=.2f;if(dx==0&&dy==0)noiseWeight=1;if(loop>3)weight*=noiseWeight;if(weight>0.0f){float3 value=vload3(0,input+j);if(loop==3)value=fmin(value,(float3)(1.5f));average+=value*weight;inverseZ+=(1.0f/input[j+3])*weight;total+=weight;}}
+ if(total>0){vstore3(average/total,0,o+k);o[k+3]=total/inverseZ;}
+}
+float mh_mc_filter_median(__private float*a,int count){for(int i=1;i<count;i++){float value=a[i];int j=i-1;while(j>=0&&a[j]>value){a[j+1]=a[j];j--;}a[j+1]=value;}return a[count/2];}
+__kernel void mh_mc_denoise_median(__global const float*input,__constant float*p,__global float*o){int i=get_global_id(0),width=(int)p[0],height=(int)p[1],strength=(int)p[2],preserve=(int)p[3],loop=(int)p[4],x=i%width,y=i/width,k=i*12;for(int c=0;c<12;c++)o[k+c]=input[k+c];if(input[k+8]!=0.0f)return;float radius=mh_mc_filter_radius(input[k+7],strength),minimum=strength==0?.4f:strength==1?.6f:strength==2?.7f:1.0f,z=preserve?input[k+3]:0.0f,zFactor=strength<2?100.0f:strength==2?10.0f:7.0f;int maxMedian=strength==0?1:strength==1?2:strength==2?4:6;if(radius>maxMedian)return;float mixWeight=1;if(radius<1+minimum){mixWeight=fmax(radius-minimum,0.0f);radius=1;}int delta=(int)(radius+1),count=0;float red[121],green[121],blue[121];float3 normal=vload3(0,input+k+4);
+ for(int dy=-delta;dy<=delta;dy++)for(int dx=-delta;dx<=delta;dx++){int xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=width||yy>=height||sqrt((float)(dx*dx+dy*dy))>radius)continue;int j=(xx+yy*width)*12;if(input[j+8]!=0.0f)continue;float dz=0,normalWeight=1;if(preserve&&z>1e-10f){dz=fabs((z-input[j+3])/z);normalWeight=mh_mc_filter_normal(normal,vload3(0,input+j+4),strength);}if(normalWeight>.5f&&dz<1.0f/zFactor){red[count]=input[j];green[count]=input[j+1];blue[count]=input[j+2];count++;}}
+ if(count>2){float mix=mixWeight/(loop/50.0f+1.0f);o[k]=input[k]*(1-mix)+mh_mc_filter_median(red,count)*mix;o[k+1]=input[k+1]*(1-mix)+mh_mc_filter_median(green,count)*mix;o[k+2]=input[k+2]*(1-mix)+mh_mc_filter_median(blue,count)*mix;}
+}
+""";
+}

@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+using System;using Grasshopper.Kernel;using Mandelhopper.Core;
+namespace Mandelhopper.Grasshopper;
+public sealed class LinearDeOffsetSettings:MandelhopperComponent {
+ protected override System.Drawing.Bitmap Icon => global::Mandelhopper.Orbit.Grasshopper.MandelhopperIcons.For(this)!;
+
+ public LinearDeOffsetSettings():base("Linear DE Offset","Linear DE Offset","Official final Hybrid analytic linear distance: (radius-offset)/abs(DE). Apply AFTER complete nine-slot assembly. Does not force an estimator or change iterations.","Mandelhopper",global::Mandelhopper.Orbit.Grasshopper.RibbonCategories.Field){}
+ public override Guid ComponentGuid=>new("f3387a01-871d-4f5c-a177-4e2ba3380001");public override GH_Exposure Exposure=>GH_Exposure.quinary;
+ protected override void RegisterInputParams(GH_InputParamManager p){p.AddParameter(new FieldParameter(),"Field","F","Completed analytic Linear-DE nine-slot Field, including Fract Scene output.",GH_ParamAccess.item);p.AddBooleanParameter("Enabled","E","False passes the existing Field unchanged.",GH_ParamAccess.item,false);p.AddNumberParameter("Offset","O","Official linear_DE_offset, default0. Finite positive or negative FLOAT32 value. This shifts the final radius numerator, not the input coordinates.",GH_ParamAccess.item,0);}
+ protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddParameter(new FieldParameter(),"Field","F","Adjusted final Field for Preview/Capture/Fract Build.",GH_ParamAccess.item);p.AddTextParameter("Info","I","Effective formula/scope; incompatible DE produces an explicit error.",GH_ParamAccess.item);}
+ protected override void SolveInstance(IGH_DataAccess da){var f=new FieldGoo();bool enabled=false;double offset=0;if(!da.GetData(0,ref f)||!da.GetData(1,ref enabled)||!da.GetData(2,ref offset))return;try{var result=enabled?OfficialFieldPatches.Wrap(f.Value,FieldLinearDeOffset.Apply(f.Value,offset),OfficialParameterOwnership.LinearDeOffset,p=>OfficialFieldPatches.LinearDeOffset(p,f.Value.OfficialPatch!,offset)):f.Value;da.SetData(0,new FieldGoo(result));da.SetData(1,enabled?$"Analytic Linear DE: (radius - {offset:G9}) / abs(DE). Delta override ignores the offset, matching official behavior. Iterations unchanged.":"Pass through; existing DE retained.");Message=enabled?"Linear DE":"Pass through";}catch(Exception ex){AddRuntimeMessage(GH_RuntimeMessageLevel.Error,ex.Message);}}
+}

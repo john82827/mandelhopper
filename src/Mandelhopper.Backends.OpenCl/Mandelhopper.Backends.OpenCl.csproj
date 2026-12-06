@@ -1,0 +1,62 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Mandelhopper.Backends.OpenCl</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net8.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><Nullable>annotations</Nullable>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Mandelhopper.Upstream.mandelbulb.cl" />
+    <None Remove="Mandelhopper.Upstream.quaternion.cl" />
+    <None Remove="Mandelhopper.Upstream.quaternion3d.cl" />
+    <None Remove="Mandelhopper.Upstream.quaternion4d.cl" />
+    <None Remove="Mandelhopper.Upstream.quaternion_cubic4d.cl" />
+    <None Remove="Mandelhopper.Upstream.hypercomplex.cl" />
+    <None Remove="Mandelhopper.Upstream.hypercomplex_v2.cl" />
+    <None Remove="Mandelhopper.Upstream.lightmap.rgb" />
+    <None Remove="Mandelhopper.Upstream.background.rgb" />
+    <None Remove="Mandelhopper.Upstream.envmap.jpg" />
+    <None Remove="Mandelhopper.Upstream.color_texture.jpg" />
+    <None Remove="Mandelhopper.Upstream.luminosity_texture.jpg" />
+    <None Remove="Mandelhopper.Upstream.diffusion_texture.jpg" />
+    <None Remove="Mandelhopper.Upstream.roughness_texture.jpg" />
+    <None Remove="Mandelhopper.Upstream.normal_map_texture.jpg" />
+    <None Remove="Mandelhopper.Upstream.reflectance_texture.jpg" />
+    <None Remove="Mandelhopper.Upstream.displacement_texture.jpg" />
+    <None Remove="Mandelhopper.Upstream.water_caustics.jpg" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.mandelbulb.cl" LogicalName="Mandelhopper.Upstream.mandelbulb.cl" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.quaternion.cl" LogicalName="Mandelhopper.Upstream.quaternion.cl" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.quaternion3d.cl" LogicalName="Mandelhopper.Upstream.quaternion3d.cl" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.quaternion4d.cl" LogicalName="Mandelhopper.Upstream.quaternion4d.cl" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.quaternion_cubic4d.cl" LogicalName="Mandelhopper.Upstream.quaternion_cubic4d.cl" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.hypercomplex.cl" LogicalName="Mandelhopper.Upstream.hypercomplex.cl" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.hypercomplex_v2.cl" LogicalName="Mandelhopper.Upstream.hypercomplex_v2.cl" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.lightmap.rgb" LogicalName="Mandelhopper.Upstream.lightmap.rgb" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.background.rgb" LogicalName="Mandelhopper.Upstream.background.rgb" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.envmap.jpg" LogicalName="Mandelhopper.Upstream.envmap.jpg" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.color_texture.jpg" LogicalName="Mandelhopper.Upstream.color_texture.jpg" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.luminosity_texture.jpg" LogicalName="Mandelhopper.Upstream.luminosity_texture.jpg" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.diffusion_texture.jpg" LogicalName="Mandelhopper.Upstream.diffusion_texture.jpg" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.roughness_texture.jpg" LogicalName="Mandelhopper.Upstream.roughness_texture.jpg" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.normal_map_texture.jpg" LogicalName="Mandelhopper.Upstream.normal_map_texture.jpg" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.reflectance_texture.jpg" LogicalName="Mandelhopper.Upstream.reflectance_texture.jpg" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.displacement_texture.jpg" LogicalName="Mandelhopper.Upstream.displacement_texture.jpg" />
+    <EmbeddedResource Include="Mandelhopper.Upstream.water_caustics.jpg" LogicalName="Mandelhopper.Upstream.water_caustics.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Mandelhopper.Core/Mandelhopper.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Official 2.34 kernel path host (tools/Build-OfficialKernel.ps1); optional until packaged. -->
+    <None Include="../../artifacts/official-kernel/Mandelhopper.OfficialKernel.Native.dll" Link="Mandelhopper.OfficialKernel.Native.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../../artifacts/official-kernel/Mandelhopper.OfficialKernel.Native.dll')" />
+    
+  </ItemGroup>
+<ItemGroup><EmbeddedResource Include="Shaders/*.cl" LogicalName="Mandelhopper.Rebuild.Shaders.%(Filename)"/></ItemGroup><ItemGroup><ProjectReference Include="../Mandelhopper.OfficialCore/Mandelhopper.OfficialCore.csproj"/></ItemGroup>
+<ItemGroup><EmbeddedResource Include="Mandelhopper.Upstream.transparency_texture.jpg" LogicalName="Mandelhopper.Upstream.transparency_texture.jpg"/><EmbeddedResource Include="Mandelhopper.Upstream.transparency_alpha_texture.jpg" LogicalName="Mandelhopper.Upstream.transparency_alpha_texture.jpg"/></ItemGroup>
+</Project>

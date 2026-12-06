@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+using System;using System.Linq;using Mandelhopper.Orbit;
+namespace Mandelhopper.Core;
+public static class FieldDistanceModes{
+ public static bool Active(FieldGraph field)=>field.Root.PostOrder().OfType<OrbitProgramFieldNode>().Any(n=>n.Program.Steps.FirstOrDefault() is NineHybridHeaderStep{DistanceModes:{Active:true}});
+ public static FieldGraph Apply(FieldGraph field,OrbitDistanceModes modes){field.Validate();if(field.Root.PostOrder().Count(n=>n is OrbitProgramFieldNode)!=1||field.Root.PostOrder().Any(n=>n is MandelbulbFieldNode or OfficialFormulaFieldNode))throw new NotSupportedException("Distance Modes require one completed nine-slot orbit with optional primitive composition; multiple/legacy orbit estimators remain guarded.");
+  FieldNode Visit(FieldNode n)=>n switch{OrbitProgramFieldNode o when o.Program.Steps.FirstOrDefault() is NineHybridHeaderStep h=>o with{Program=new OrbitProgram(o.Program.Steps.Select((s,i)=>i==0?h with{DistanceModes=modes.Active?modes:null}:s))},BooleanFieldNode b=>b with{A=Visit(b.A),B=Visit(b.B)},PrimitiveFieldNode p=>p,FieldLimitNode l=>l with{Input=Visit(l.Input)},FieldTransformNode t=>t with{Input=Visit(t.Input)},FieldRepeatNode t=>t with{Input=Visit(t.Input)},FieldThicknessNode t=>t with{Input=Visit(t.Input)},CameraDistanceFieldNode t=>t with{Input=Visit(t.Input)},_=>throw new NotSupportedException("Distance Modes require a completed nine-slot orbit, including an official canonical one-slot Field.")};
+  if(modes.IterationThreshold&&field.Root.PostOrder().OfType<OrbitProgramFieldNode>().Any(n=>n.Iteration.MaximumIterations>200000))throw new ArgumentException("Iteration-threshold normal evaluation needs five times N; N must be <=200000.");var result=field with{Root=Visit(field.Root)};result.Validate();return result;
+ }
+ public static void EnsureRenderCompatibility(FieldGraph field,MaterialControls? material){if(!Active(field)||material is null)return;foreach(var m in (material.SceneMaterials?.Entries.Select(e=>e.Material)??Enumerable.Empty<MaterialControls>()).Prepend(material))if(m.Transmission is{Transparency:>0,Quality:not 2})throw new NotSupportedException("Iteration/interior transmission requires official Q2 distance inversion and contour normals; legacy Q0/Q1 modes are not substituted.");}
+ internal static FieldGraph Read(FractAccess a,FieldGraph field){var m=new OrbitDistanceModes(a.B("iteration_threshold_mode"),a.B("interior_mode"),a.B("slow_shading"));return m.Active?Apply(field,m):field;}
+}

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0-windows</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+ <ItemGroup><ProjectReference Include="../../src/Mandelhopper.OfficialCore/Mandelhopper.OfficialCore.csproj"/><ProjectReference Include="../../src/Mandelhopper.Backends.OpenCl/Mandelhopper.Backends.OpenCl.csproj"/><Compile Include="../OrbitChecks/GpuProbe.cs" Link="GpuProbe.cs"/></ItemGroup>
+ <Target Name="CopyOfficialNative" AfterTargets="Build"><Copy SourceFiles="../../artifacts/official-core/Mandelhopper.OfficialCore.Native.dll" DestinationFolder="$(TargetDir)"/></Target>
+</Project>

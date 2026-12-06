@@ -1,0 +1,7 @@
+* text=auto
+*.png binary
+*.jpg binary
+*.ico binary
+*.gh binary
+*.3dm binary
+*.rgb binary

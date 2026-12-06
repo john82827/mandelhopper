@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+using System;using Grasshopper.Kernel;using Mandelhopper.Core;
+namespace Mandelhopper.Grasshopper;
+public sealed class ProjectionLensSettings:MandelhopperComponent{
+ protected override System.Drawing.Bitmap Icon => global::Mandelhopper.Orbit.Grasshopper.MandelhopperIcons.For(this)!;
+
+ public ProjectionLensSettings():base("Native Camera Lens","Native Lens","Official direct fisheye/panorama rays for Preview/Capture. Uses the current camera basis; no six-face resampling. Rhino perspective depth composition is unavailable.","Mandelhopper","04 Scene & Settings"){}
+ public override Guid ComponentGuid=>new("f3437a01-871d-4f5c-a177-4e2ba3430001");public override GH_Exposure Exposure=>GH_Exposure.tertiary;
+ protected override void RegisterInputParams(GH_InputParamManager p){p.AddParameter(new CapturePresetParameter(),"Preset","P","Optional existing Preset, other settings retained.",GH_ParamAccess.item);p[0].Optional=true;p.AddBooleanParameter("Enabled","E","False passes source Lens unchanged. True with Mode0 clears Lens.",GH_ParamAccess.item,false);p.AddIntegerParameter("Mode","M","0 viewport/perspective,1 fisheye,2 equirectangular,3 cut fisheye. Connect Value List.",GH_ParamAccess.item,2);p.AddNumberParameter("FOV Degrees","FOV","Official full FOV1e-6..720degrees; panorama default360.",GH_ParamAccess.item,360);}
+ protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddParameter(new CapturePresetParameter(),"Preset","P","Connect to Preview/Capture. Not a dedicated cubemap Projection Capture Preset.",GH_ParamAccess.item);p.AddParameter(new CameraEffectsParameter(),"Camera Effects","CFX","Alternative explicit Camera Effects output.",GH_ParamAccess.item);}
+ protected override void BeforeSolveInstance(){base.BeforeSolveInstance();EnumValueListBinder.Populate(Params.Input[2],new(string,int)[]{("Viewport / Perspective",0),("Fisheye",1),("Equirectangular",2),("Cut Fisheye",3)});}
+ protected override void SolveInstance(IGH_DataAccess da){var p=new CapturePresetGoo();var preset=da.GetData(0,ref p)?p.Value:new CapturePreset();bool e=false;int mode=2;double fov=360;if(!da.GetData(1,ref e)||!da.GetData(2,ref mode)||!da.GetData(3,ref fov))return;try{var c=preset.CameraEffects??new();if(e){if(mode<0||mode>3)throw new ArgumentException("Lens Mode0..3 required.");c=c with{Lens=mode==0?null:new ProjectionLensControls(mode,fov)};ProjectionLensControls.EnsureCompatibility(c,preset.Material,preset.Lighting);c.Validate();}da.SetData(0,new CapturePresetGoo(e?preset with{CameraEffects=c}:preset));da.SetData(1,new CameraEffectsGoo(c));Message=e?mode==0?"Viewport lens":"Official lens":"Pass through";}catch(Exception ex){AddRuntimeMessage(GH_RuntimeMessageLevel.Error,ex.Message);}}
+}
