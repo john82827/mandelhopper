@@ -4,6 +4,8 @@
 
 First public release.
 
+Available from the Rhino Package Manager (search `mandelhopper`), [Food4Rhino](https://www.food4rhino.com/en/app/mandelhopper) and the [GitHub release](https://github.com/john82827/mandelhopper/releases/tag/v1.0.0).
+
 - Port of Mandelbulber 2.34 (upstream commit `109fd69`) to Grasshopper for Rhino 8 (Windows).
 - 438 formula and transform components, nine-slot hybrids and 14 editable Clusters.
 - Scenes rendered by the unmodified Mandelbulber 2.34 OpenCL kernel: live Rhino viewport preview and captures (tiled, batch, panorama, stereo, animation, Nebula).
